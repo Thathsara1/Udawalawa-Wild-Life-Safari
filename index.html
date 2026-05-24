@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Wild Life Safari | Udawalawa Wild Safari – Luxury Expedition</title>
+  
+  <!-- Google Fonts & FontAwesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-deep: #060b0b;
+      --bg-card: rgba(13, 22, 22, 0.75);
+      --bg-elevated: #111a1a;
+      --gold: #f5c542;
+      --gold-gradient: linear-gradient(135deg, #ffd966, #d49a17);
+      --text-light: #f7faf9;
+      --text-soft: #99aaaa;
+      --border-dim: rgba(245, 197, 66, 0.15);
+      --radius-xl: 1.75rem;
+      --radius-md: 1rem;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body.light {
+      --bg-deep: #f9f9f4;
+      --bg-card: rgba(24df, 244, 235, 0.85);
+      --bg-elevated: #f0eee2;
+      --gold: #b37412;
+      --gold-gradient: linear-gradient(135deg, #c7861b, #94580a);
+      --text-light: #161f1f;
+      --text-soft: #526363;
+      --border-dim: rgba(179, 116, 18, 0.2);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-deep);
+      color: var(--text-light);
+      transition: background 0.5s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .display-font {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    /* Modern Glassmorphism */
+    .glass-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(24px) saturate(120%);
+      -webkit-backdrop-filter: blur(24px) saturate(120%);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+    }
+    .glass-panel:hover {
+      border-color: rgba(245, 197, 66, 0.4);
+    }
+
+    /* Buttons & Interactions */
+    .btn-gold {
+      background: var(--gold-gradient);
+      border: none;
+      color: #060b0b !important;
+      font-weight: 700;
+      padding: 14px 36px;
+      border-radius: 100px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: -0.01em;
+    }
+    .btn-gold:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 30px rgba(212, 154, 23, 0.35);
+    }
+    
+    .btn-outline-light {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-dim);
+      color: var(--text-light);
+      border-radius: 100px;
+      padding: 13px 32px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .btn-outline-light:hover {
+      background: rgba(245, 197, 66, 0.08);
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* Badges */
+    .admin-badge {
+      background: rgba(245, 197, 66, 0.08);
+      border: 1px solid var(--border-dim);
+      color: var(--gold);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    .badge-dark-gold {
+      background: var(--gold-gradient);
+      color: #060b0b;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+      padding: 6px 16px;
+      border-radius: 100px;
+      text-transform: uppercase;
+    }
+
+    /* Hero Parallax Area */
+    .hero-safari {
+      position: relative;
+      min-height: 95vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px 0;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.05);
+      animation: gentleZoom 20s infinite alternate ease-in-out;
+      z-index: -2;
+    }
+    @keyframes gentleZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(6,11,11,0.5) 0%, var(--bg-deep) 95%);
+      z-index: -1;
+    }
+
+    /* Horizontal Gallery Scroll */
+    .gallery-container {
+      position: relative;
+    }
+    .gallery-scroll {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 1.5rem;
+      padding: 10px 0 25px 0;
+      scrollbar-width: none;
+    }
+    .gallery-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .gallery-item {
+      flex: 0 0 340px;
+      scroll-snap-align: start;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/5;
+      border: 1px solid var(--border-dim);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gallery-item:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: var(--gold);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+      padding: 24px 20px;
+      color: #ffffff;
+    }
+
+    /* Dynamic Interactive Elements */
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .review-card:hover {
+      transform: translateY(-6px);
+      background: var(--bg-elevated);
+      border-color: rgba(245, 197, 66, 0.3);
+    }
+    .review-avatar {
+      width: 48px;
+      height: 48px;
+      background: var(--gold-gradient);
+      border-radius: 50%;
+      color: #060b0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .review-img-thumb {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-top: 16px;
+      border: 1px solid var(--border-dim);
+      transition: transform 0.2s;
+    }
+    .review-img-thumb:hover {
+      transform: scale(1.05);
+    }
+
+    /* Floating Utilities */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25D366;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      z-index: 2000;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+      transition: transform 0.3s;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1) rotate(8deg);
+    }
+
+    .toast-custom {
+      position: fixed;
+      bottom: 35px;
+      left: 35px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-dim);
+      padding: 16px 32px;
+      border-radius: 100px;
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    /* Inputs */
+    input, textarea, select {
+      background: rgba(0, 0, 0, 0.2) !important;
+      border: 1px solid var(--border-dim) !important;
+      color: var(--text-light) !important;
+      border-radius: 14px !important;
+      padding: 14px 20px !important;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--gold) !important;
+      box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.15) !important;
+    }
+
+    /* Smooth Sliding Theme Toggle */
+    .theme-toggle-wrap {
+      width: 56px;
+      height: 32px;
+      background: var(--bg-elevated);
+      border-radius: 100px;
+      cursor: pointer;
+      position: relative;
+      border: 1px solid var(--border-dim);
+    }
+    .theme-ball {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 22px;
+      height: 22px;
+      background: var(--gold-gradient);
+      border-radius: 50%;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Modals & Overlays */
+    .full-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 7, 0.96);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 4000;
+      backdrop-filter: blur(20px);
+    }
+    .full-modal img {
+      max-width: 85%;
+      max-height: 80vh;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-dim);
+      animation: modalZoom 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes modalZoom {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="https://wa.me/94766008609?text=Hello%20Desh%20Tours!%20I'd%20like%20to%20book%20a%20premium%20safari" target="_blank" class="whatsapp-float text-white">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Navigation -->
+<nav class="container-fluid py-4 px-md-5 position-sticky top-0" style="background: rgba(6,11,11,0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); z-index: 1200; border-bottom: 1px solid var(--border-dim);">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div class="d-flex gap-3 align-items-center" onclick="showHome()" style="cursor:pointer;">
+      <i class="fas fa-compass fa-2x" style="color: var(--gold);"></i>
+      <span class="fs-4 fw-bold display-font m-0">Wild Life Safari</span>
+      <span class="badge-dark-gold d-none d-sm-inline-block">Udawalawa Elite</span>
+    </div>
+    <div class="d-flex gap-3 align-items-center">
+      <button id="adminBtnNav" class="btn-outline-light py-2 px-4"><i class="fas fa-fingerprint me-1"></i> Admin</button>
+      <div class="theme-toggle-wrap" id="themeSwitchBtn">
+        <div class="theme-ball" id="themeBall"></div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME PAGE CONTAINER -->
+<div id="homePage">
+  <section class="hero-safari">
+    <img src="https://images.pexels.com/photos/247502/pexels-photo-247502.jpeg?auto=compress&cs=tinysrgb&w=1600" class="hero-bg" alt="safari elephants">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative z-1">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7" data-aos="fade-up">
+          <span class="admin-badge mb-3 d-inline-block"><i class="fas fa-crown me-1"></i> 5.0 Rating Travelers' Choice</span>
+          <h1 class="display-3 fw-bold mb-3">Wilderness Untamed,<br>Elephant Kingdom</h1>
+          <p class="lead mb-5 text-soft" style="font-size: 1.15rem; max-width: 90%;">Ultimate Udawalawa safari experiences managed by expert naturalists. Enjoy premium private 4x4 jeeps and curated wildlife paths.</p>
+          <div class="d-flex gap-3 flex-wrap">
+            <button id="gotoFeedbackHero" class="btn-gold"><i class="fas fa-feather"></i> Share Your Story</button>
+            <button id="viewAllReviewsHero" class="btn-outline-light"><i class="fas fa-compass"></i> Expedition Journal</button>
+          </div>
+          <div class="row mt-5 pt-4 border-top" style="border-color: var(--border-dim); font-size: 0.95rem;">
+            <div class="col-4 d-flex align-items-center gap-2"><i class="fas fa-bolt text-gold" style="color: var(--gold);"></i> 24/7 Deployment</div>
+            <div class="col-4 d-flex align-items-center gap-2"><i class="fas fa-location-crosshairs" style="color: var(--gold);"></i> Udawalawa, SL</div>
+            <div class="col-4 d-flex align-items-center gap-2"><i class="fas fa-eye" style="color: var(--gold);"></i> Elite Sightings</div>
+          </div>
+        </div>
+        <div class="col-lg-5" data-aos="fade-up" data-aos-delay="150">
+          <div class="glass-panel p-5 text-center">
+            <i class="fas fa-quote-left fa-3x mb-3 opacity-25" style="color: var(--gold);"></i>
+            <p class="fst-italic fs-5 text-soft mb-4">“Most incredible wildlife day – herds of elephants crossing just feet from our vehicle. Absolute luxury and magic.”</p>
+            <div class="fw-bold tracking-wide text-uppercase mb-2" style="font-size: 0.85rem; color: var(--gold);">— Mia & Liam, United Kingdom</div>
+            <hr class="my-4 opacity-25" style="color: var(--border-dim);">
+            <div class="small text-soft"><i class="fas fa-phone-alt me-2"></i> +94 76 600 8609 <br> <span class="opacity-50">No.20 Ekamutgugama, Udawalawa</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics / Features section -->
+  <div class="container my-5 py-3">
+    <div class="row g-4 text-center">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="glass-panel p-4"><i class="fas fa-binoculars fa-2x mb-3" style="color: var(--gold);"></i><h4 class="h5">Master Trackers</h4><p class="small text-soft m-0">Naturalists with 15+ years experience</p></div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-panel p-4"><i class="fas fa-truck-monster fa-2x mb-3" style="color: var(--gold);"></i><h4 class="h5">Elite Custom 4x4</h4><p class="small text-soft m-0">Optimal camera support & comfort suspension</p></div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass-panel p-4"><div><span class="display-6 fw-bold" id="avgRatingDisplay" style="color: var(--gold);">5.0</span> <span class="fs-5 text-muted">★</span></div><span id="reviewCountHome" class="small text-soft">from 0 stories</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Gallery Section -->
+  <div class="container my-5 py-4">
+    <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap" data-aos="fade-up">
+      <div>
+        <span class="admin-badge"><i class="fas fa-camera"></i> Live Imagery</span>
+        <h2 class="display-5 mt-2 mb-0">Captured Moments</h2>
+      </div>
+      <p class="text-soft m-0 d-none d-sm-block">Swipe or scroll horizontally ➔</p>
+    </div>
+    <div id="galleryHorizontal" class="gallery-scroll" data-aos="fade-up"></div>
+  </div>
+
+  <!-- Recent Grid Feed -->
+  <div id="reviewsPreview" class="container my-5 py-4">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="admin-badge">Expedition Logs</span>
+      <h2 class="display-4 mt-2">Latest Explorer Diaries</h2>
+    </div>
+    <div id="recentReviewsGrid" class="row g-4" data-aos="fade-up"></div>
+    <div class="text-center mt-5" data-aos="fade-up">
+      <button id="seeAllReviewsBtn" class="btn-gold px-5">Explore All Chronicles</button>
+    </div>
+  </div>
+
+  <!-- Map and Dynamic Booking Footer Section -->
+  <div class="container my-5 py-5" data-aos="fade-up">
+    <div class="glass-panel p-5 text-center position-relative overflow-hidden">
+      <div class="position-relative z-1">
+        <h3 class="display-6 mb-2">📍 Map Out Your Expedition</h3>
+        <p class="text-soft mb-4">54 Thanamalvila Rd, Udawalawa 70190 • Operating 24 Hours</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a href="https://maps.app.goo.gl/L15daCMrAxHUSYuL7" target="_blank" class="btn-gold text-decoration-none"><i class="fas fa-map-location-dot"></i> Get Route Coordinates</a>
+          <button id="feedbackFooterBtn" class="btn-outline-light"><i class="fas fa-edit"></i> Write a Review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPONENT: ALL REVIEWS SCREEN -->
+<div id="allReviewsPage" style="display: none;">
+  <div class="container my-5 py-5">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-4 mb-5">
+      <div>
+        <h1 class="display-5 fw-bold mb-1">🎞️ The Complete Traveler Archive</h1>
+        <p class="text-soft m-0">Authentic field notes and media collected straight from the field</p>
+      </div>
+      <button id="backHomeFromAll" class="btn-outline-light"><i class="fas fa-arrow-left me-2"></i> Retract View</button>
+    </div>
+    <div id="allReviewsContainer" class="row g-4"></div>
+  </div>
+</div>
+
+<!-- COMPONENT: MODERN FORM SCREEN -->
+<div id="feedbackPage" style="display: none;">
+  <div class="container my-5 py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="glass-panel p-5">
+          <h2 class="text-center mb-4 display-6"><i class="fas fa-leaf me-2" style="color: var(--gold);"></i>Log Your Encounter</h2>
+          <form id="reviewForm">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <label class="form-label small text-soft fw-bold text-uppercase">Explorer Name *</label>
+                <input type="text" id="revName" class="form-control" required placeholder="e.g. Capt. Miller">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small text-soft fw-bold text-uppercase">Time of Expedition</label>
+                <input type="month" id="revMonth" class="form-control">
+              </div>
+              <div class="col-12">
+                <label class="form-label small text-soft fw-bold text-uppercase">Field Experience Rating *</label>
+                <div class="star-selector d-flex gap-2 py-2" id="starRatingWidget">
+                  <i class="far fa-star text-muted" data-r="1"></i>
+                  <i class="far fa-star text-muted" data-r="2"></i>
+                  <i class="far fa-star text-muted" data-r="3"></i>
+                  <i class="far fa-star text-muted" data-r="4"></i>
+                  <i class="far fa-star text-muted" data-r="5"></i>
+                </div>
+                <input type="hidden" id="ratingValue" value="0">
+              </div>
+              <div class="col-12">
+                <label class="form-label small text-soft fw-bold text-uppercase">Detailed Field Observations *</label>
+                <textarea rows="4" id="revText" class="form-control" required placeholder="Describe the sightings, landscape shifts, and guide efficiency..."></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label small text-soft fw-bold text-uppercase">Visual Assets / Photo (Optional)</label>
+                <input type="file" id="revImage" accept="image/jpeg,image/png,image/jpg" class="form-control">
+                <div id="imgPreviewThumb" class="mt-3" style="display: none;">
+                  <img id="previewImgFile" style="width: 120px; border-radius: var(--radius-md); border: 2px solid var(--gold);">
+                </div>
+              </div>
+              <div class="col-12 my-3">
+                <div class="form-check">
+                  <input type="checkbox" id="consentCheck" class="form-check-input" required>
+                  <label class="form-check-label text-soft small" for="consentCheck">I authorize broadcasting these observations across global telemetry grids safely.</label>
+                </div>
+              </div>
+              <div class="col-12 text-center d-flex justify-content-center gap-3 mt-4">
+                <button type="submit" class="btn-gold">Broadcast Log <i class="fas fa-paper-plane"></i></button>
+                <button type="button" id="closeFeedbackBtn" class="btn-outline-light">Discard</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPONENT: ADMIN DASHBOARD CONTROL SCREEN -->
+<div id="adminDashboard" style="display: none;">
+  <div class="container my-5 py-4">
+    <div class="d-flex justify-content-between align-items-center mb-5 border-bottom pb-4" style="border-color: var(--border-dim);">
+      <h2><i class="fas fa-shield-halved me-2" style="color: #ef4444;"></i>Command Center Mode</h2>
+      <button id="logoutAdminBtn" class="btn-outline-light" style="border-color: #ef4444; color: #ef4444;">Revoke Token</button>
+    </div>
+    <div class="glass-panel p-4">
+      <div id="adminReviewsList" class="row g-4" style="max-height: 700px; overflow-y: auto;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERLAY UI elements -->
+<div id="loginOverlay" style="display: none;" class="login-overlay">
+  <div class="login-card glass-panel" style="max-width: 420px; width: 90%;">
+    <i class="fas fa-unlock-keyhole fa-3x mb-4" style="color: var(--gold);"></i>
+    <h3 class="mb-2">Operator Security Clearance</h3>
+    <p class="small text-soft mb-4">Provide systemic passphrase to proceed.</p>
+    <input type="password" id="adminPwdInput" class="form-control text-center my-3" placeholder="••••••••">
+    <button id="submitLoginBtn" class="btn-gold w-100 justify-content-center my-2">Authorize Authentication</button>
+    <p class="small text-muted mb-3">Fallback string: admin123</p>
+    <button id="cancelLoginBtn" class="btn-outline-light w-100">Abort Execution</button>
+  </div>
+</div>
+
+<div id="globalToast" class="toast-custom">
+  <i class="fas fa-circle-nodes" style="color: var(--gold);"></i>
+  <span id="toastMsgSpan" class="small fw-semibold"></span>
+</div>
+
+<div id="imageLightbox" class="full-modal">
+  <span id="closeModalBtn" style="position: absolute; top: 30px; right: 40px; font-size: 45px; cursor: pointer; color: white; opacity: 0.7;">&times;</span>
+  <img id="modalFullImg" src="" alt="Lightbox asset view">
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 900, once: true, easing: 'ease-out-cubic' });
+
+  let safariReviews = [];
+  let adminLogged = false;
+  const ADMIN_PASS = "admin123";
+
+  function toast(m) { 
+    const t=document.getElementById("globalToast"); 
+    document.getElementById("toastMsgSpan").innerText=m; 
+    t.style.display="flex"; 
+    setTimeout(()=>t.style.display="none",3000); 
+  }
+  
+  function saveReviews() { localStorage.setItem("safari_reviews", JSON.stringify(safariReviews)); }
+  
+  function loadReviews() {
+    const stored = localStorage.getItem("safari_reviews");
+    if(stored) safariReviews = JSON.parse(stored);
+    else safariReviews = [
+      { id: 101, name: "Olivia & James", rating:5, text:"Unforgettable experience! We observed a herd of over 25 elephants passing right near our path. 🐘", date:"December 2024", image:"https://images.pexels.com/photos/132037/pexels-photo-132037.jpeg?auto=compress&cs=tinysrgb&w=600" },
+      { id: 102, name: "Rashmi Perera", rating:5, text:"Impeccably organized luxury safari. The private jeep setup and tracker's intuition were masterful.", date:"January 2025", image:"https://images.pexels.com/photos/247502/pexels-photo-247502.jpeg?auto=compress&cs=tinysrgb&w=600" },
+      { id: 103, name: "Marco & Elena", rating:5, text:"A rare leopard track sequence early on, followed by vast dynamic elephant landscape views. Pure magic.", date:"February 2025", image:"https://images.pexels.com/photos/163279/elephant-wildlife-animal-baby-163279.jpeg?auto=compress&cs=tinysrgb&w=600" },
+      { id: 104, name: "Sophia Li", rating:5, text:"Highly professional operations, cinematic golden hour light positioning, flawless timing.", date:"March 2025", image:null }
+    ];
+    renderAllUI();
+  }
+
+  function renderAllUI() { 
+    renderRecent(); 
+    renderGallery(); 
+    renderAllReviewsFull(); 
+    updateStats(); 
+    if(adminLogged && document.getElementById("adminDashboard").style.display === "block") renderAdminList(); 
+  }
+
+  function updateStats() { 
+    let avg=0; 
+    if(safariReviews.length) avg=(safariReviews.reduce((a,b)=>a+b.rating,0)/safariReviews.length).toFixed(1); 
+    document.getElementById("avgRatingDisplay")&&(document.getElementById("avgRatingDisplay").innerText=avg); 
+    document.getElementById("reviewCountHome")&&(document.getElementById("reviewCountHome").innerText=`from ${safariReviews.length} stories`); 
+  }
+
+  function renderRecent() { 
+    let cont=document.getElementById("recentReviewsGrid"); 
+    if(!cont) return; 
+    let sorted=[...safariReviews].sort((a,b)=>b.id-a.id).slice(0,4); 
+    if(!sorted.length){ cont.innerHTML="<div class='col-12 text-center text-muted'>No operational logs broadcast yet.</div>"; return; } 
+    let html=""; 
+    sorted.forEach(r=>{ 
+      let stars="★".repeat(r.rating)+"☆".repeat(5-r.rating); 
+      let imgHtml=r.image?`<img src="${r.image}" class="review-img-thumb img-fluid" onclick="openModalImg('${r.image}')" alt="asset text">`:"";
+      let delBtn=adminLogged?`<button class="btn btn-sm btn-outline-danger float-end" onclick="deleteReview(${r.id})"><i class="fas fa-trash-can"></i></button>`:"";
+      html+=`<div class="col-md-6"><div class="review-card h-100">${delBtn}<div class="d-flex gap-3 align-items-start"><div class="review-avatar flex-shrink-0">${r.name.charAt(0)}</div><div class="flex-grow-1"><div style="color:var(--gold);" class="mb-1 small">${stars}</div><h5 class="h6 fw-bold mb-2">${escapeHtml(r.name)}</h5><p class="small text-soft mb-2">${escapeHtml(r.text)}</p>${imgHtml}</div></div></div></div>`; 
+    }); 
+    cont.innerHTML=html;
+  }
+
+  function renderGallery(){ 
+    let gal=document.getElementById("galleryHorizontal"); 
+    if(!gal)return; 
+    let images=safariReviews.filter(r=>r.image); 
+    if(!images.length){ gal.innerHTML="<div class='text-muted p-4 w-100 text-center glass-panel'>No visual logs submitted via feedback paths yet.</div>"; return; } 
+    let html=""; 
+    images.forEach(r=>{ 
+      let delIcon=adminLogged?`<div style="position:absolute; top:15px; right:15px; z-index:10;" class="btn btn-danger btn-sm rounded-circle" onclick="event.stopPropagation(); deleteReview(${r.id})"><i class="fas fa-trash"></i></div>`:""; 
+      html+=`<div class="gallery-item" onclick="openModalImg('${r.image}')">${delIcon}<img src="${r.image}" alt="Captured wildlife asset"><div class="gallery-caption"><h5 class="h6 mb-1 fw-bold">🐘 ${escapeHtml(r.name)}</h5><span class="small opacity-70">${r.date||"Recent Event"}</span></div></div>`; 
+    }); 
+    gal.innerHTML=html; 
+  }
+
+  function renderAllReviewsFull(){ 
+    let container=document.getElementById("allReviewsContainer"); 
+    if(!container) return; 
+    let sorted=[...safariReviews].sort((a,b)=>b.id-a.id); 
+    let html=''; 
+    sorted.forEach(r=>{ 
+      let stars="★".repeat(r.rating)+"☆".repeat(5-r.rating); 
+      let imgPart=r.image?`<img src="${r.image}" class="review-img-thumb" onclick="openModalImg('${r.image}')" alt="log media">`:""; 
+      let delBut=adminLogged?`<button class="btn btn-sm btn-outline-danger mb-3" onclick="deleteReview(${r.id})">Purge Entry</button>`:""; 
+      html+=`<div class="col-md-6"><div class="review-card h-100">${delBut}<div class="d-flex gap-3"><div class="review-avatar">${r.name.charAt(0)}</div><div><div class="small text-gold mb-1" style="color:var(--gold);">${stars}</div><h4 class="h5 fw-bold mb-2">${escapeHtml(r.name)}</h4><p class="text-soft small">${escapeHtml(r.text)}</p><span class="badge bg-secondary opacity-50 font-monospace" style="font-size:10px">${r.date||""}</span><div class="mt-2">${imgPart}</div></div></div></div></div>`; 
+    }); 
+    container.innerHTML=html; 
+  }
+
+  function renderAdminList(){ 
+    let adminListDiv=document.getElementById("adminReviewsList"); 
+    if(!adminListDiv)return; 
+    let revs=[...safariReviews].sort((a,b)=>b.id-a.id); 
+    let html='<div class="row g-3">'; 
+    revs.forEach(r=>{ 
+      html+=`<div class="col-md-6"><div class="glass-panel p-4"><div class="d-flex justify-content-between align-items-start"><div><strong>${escapeHtml(r.name)}</strong><div class="small text-warning mt-1">⭐ ${r.rating}/5</div></div><button class="btn btn-sm btn-danger" onclick="deleteReview(${r.id})"><i class="fas fa-trash-can"></i> Purge</button></div><p class="small mt-3 text-soft">${escapeHtml(r.text)}</p>${r.image?`<img src="${r.image}" style="width:70px;height:70px;object-fit:cover;border-radius:8px;" class="mt-2" onclick="openModalImg('${r.image}')">`:'<span class="text-muted small d-block mt-2">No Image Payload</span>'}</div></div>`; 
+    }); 
+    html+='</div>'; 
+    adminListDiv.innerHTML=html; 
+  }
+
+  function deleteReview(id){ 
+    if(!adminLogged){ toast("⚠️ Master authorization required!"); showLoginModal(); return; } 
+    if(confirm("Confirm irrevocable terminal deletion of this document cluster?")){ 
+      safariReviews=safariReviews.filter(r=>r.id!==id); 
+      saveReviews(); 
+      renderAllUI(); 
+      toast("✅ Data vector purged safely."); 
+    } 
+  }
+
+  function openModalImg(src){ 
+    let modal=document.getElementById("imageLightbox"); 
+    document.getElementById("modalFullImg").src=src; 
+    modal.style.display="flex"; 
+  }
+
+  function escapeHtml(s){ 
+    if(!s) return ''; 
+    return s.replace(/[&<>]/g, function(m){
+      if(m==='&')return '&amp;'; if(m==='<')return '&lt;'; if(m==='>')return '&gt;'; return m;
+    }); 
+  }
+
+  /* Structural Router UI Logic */
+  function showHome(){ 
+    document.getElementById("homePage").style.display="block"; 
+    document.getElementById("allReviewsPage").style.display="none"; 
+    document.getElementById("feedbackPage").style.display="none"; 
+    document.getElementById("adminDashboard").style.display="none"; 
+    renderAllUI(); 
+    window.scrollTo(0,0);
+  }
+  function showAllReviews(){ 
+    document.getElementById("homePage").style.display="none"; 
+    document.getElementById("allReviewsPage").style.display="block"; 
+    document.getElementById("feedbackPage").style.display="none"; 
+    document.getElementById("adminDashboard").style.display="none"; 
+    renderAllReviewsFull(); 
+    window.scrollTo(0,0);
+  }
+  function showFeedback(){ 
+    document.getElementById("homePage").style.display="none"; 
+    document.getElementById("allReviewsPage").style.display="none"; 
+    document.getElementById("feedbackPage").style.display="block"; 
+    document.getElementById("adminDashboard").style.display="none"; 
+    window.scrollTo(0,0);
+  }
+  function showAdminPanel(){ 
+    if(!adminLogged) return; 
+    document.getElementById("homePage").style.display="none"; 
+    document.getElementById("allReviewsPage").style.display="none"; 
+    document.getElementById("feedbackPage").style.display="none"; 
+    document.getElementById("adminDashboard").style.display="block"; 
+    renderAdminList(); 
+    window.scrollTo(0,0);
+  }
+  function showLoginModal(){ document.getElementById("loginOverlay").style.display="flex"; }
+  function hideLoginModal(){ document.getElementById("loginOverlay").style.display="none"; document.getElementById("adminPwdInput").value=""; }
+  
+  function attemptLogin(){ 
+    let pwd=document.getElementById("adminPwdInput").value; 
+    if(pwd===ADMIN_PASS){ 
+      adminLogged=true; 
+      hideLoginModal(); 
+      showAdminPanel(); 
+      toast("Access Granted. Modifications initialized."); 
+      renderAllUI(); 
+    } else { 
+      toast("Verification sequence mismatch."); 
+    } 
+  }
+  function logoutAdmin(){ adminLogged=false; showHome(); toast("Session token destroyed."); renderAllUI(); }
+
+  /* Submit handler */
+  document.getElementById("reviewForm")?.addEventListener("submit",(e)=>{ 
+    e.preventDefault(); 
+    let name=document.getElementById("revName").value.trim(); 
+    let rating=parseInt(document.getElementById("ratingValue").value); 
+    let text=document.getElementById("revText").value.trim(); 
+    let month=document.getElementById("revMonth").value; 
+    let consent=document.getElementById("consentCheck").checked; 
+    let file=document.getElementById("revImage").files[0]; 
+    if(!name||!rating||rating===0||!text||!consent){ toast("Resolve mandatory parameters before dispatch."); return; } 
+    
+    let process=(img64)=>{ 
+      let dateStr=month?new Date(month).toLocaleDateString('en-US',{year:'numeric',month:'long'}):new Date().toLocaleString('en-US',{year:'numeric',month:'long'}); 
+      let newReview={ id:Date.now(), name, rating, text, date:dateStr, image:img64||null }; 
+      safariReviews.unshift(newReview); 
+      saveReviews(); 
+      renderAllUI(); 
+      toast(`System updated. Deep thanks, ${name}.`); 
+      document.getElementById("reviewForm").reset(); 
+      document.getElementById("ratingValue").value=0; 
+      document.querySelectorAll(".star-selector i").forEach(s=>{ s.className="far fa-star text-muted"; s.style.color=""; }); 
+      document.getElementById("imgPreviewThumb").style.display="none"; 
+      showHome(); 
+    }; 
+    if(file&&file.type.startsWith("image/")){ 
+      let reader=new FileReader(); 
+      reader.onload=ev=>process(ev.target.result); 
+      reader.readAsDataURL(file); 
+    } else { 
+      process(null); 
+    } 
+  });
+
+  /* Modernized Inline Reactive Rating Widget */
+  function initStars(){ 
+    document.querySelectorAll(".star-selector i").forEach(star=>{ 
+      star.addEventListener("click",function(){ 
+        let val=parseInt(this.getAttribute("data-r")); 
+        document.getElementById("ratingValue").value=val; 
+        document.querySelectorAll(".star-selector i").forEach(s=>{ 
+          let sv=parseInt(s.getAttribute("data-r")); 
+          if(sv<=val){ 
+            s.className="fas fa-star"; 
+            s.style.color="var(--gold)"; 
+          } else { 
+            s.className="far fa-star text-muted"; 
+            s.style.color=""; 
+          } 
+        }); 
+      }); 
+    }); 
+  }
+
+  document.getElementById("revImage")?.addEventListener("change",(e)=>{ 
+    if(e.target.files[0]){ 
+      let rd=new FileReader(); 
+      rd.onload=ev=>{ 
+        document.getElementById("previewImgFile").src=ev.target.result; 
+        document.getElementById("imgPreviewThumb").style.display="block"; 
+      }; 
+      rd.readAsDataURL(e.target.files[0]); 
+    } else document.getElementById("imgPreviewThumb").style.display="none"; 
+  });
+
+  /* Event Wireframes */
+  document.getElementById("gotoFeedbackHero")?.addEventListener("click",showFeedback); 
+  document.getElementById("viewAllReviewsHero")?.addEventListener("click",showAllReviews); 
+  document.getElementById("seeAllReviewsBtn")?.addEventListener("click",showAllReviews); 
+  document.getElementById("feedbackFooterBtn")?.addEventListener("click",showFeedback); 
+  document.getElementById("backHomeFromAll")?.addEventListener("click",showHome); 
+  document.getElementById("closeFeedbackBtn")?.addEventListener("click",showHome); 
+  document.getElementById("adminBtnNav")?.addEventListener("click",()=>{ if(adminLogged){ showAdminPanel(); } else showLoginModal(); }); 
+  document.getElementById("logoutAdminBtn")?.addEventListener("click",logoutAdmin); 
+  document.getElementById("submitLoginBtn")?.addEventListener("click",attemptLogin); 
+  document.getElementById("cancelLoginBtn")?.addEventListener("click",hideLoginModal); 
+  document.getElementById("closeModalBtn")?.addEventListener("click",()=>{document.getElementById("imageLightbox").style.display="none";}); 
+  window.onclick=(ev)=>{if(ev.target===document.getElementById("imageLightbox")) document.getElementById("imageLightbox").style.display="none";} 
+  window.deleteReview=deleteReview; window.openModalImg=openModalImg;
+
+  /* Theme Mechanical Switching Engine */
+  let themeToggle=document.getElementById("themeSwitchBtn"); 
+  let ball=document.getElementById("themeBall"); 
+  themeToggle?.addEventListener("click",()=>{ 
+    document.body.classList.toggle("light"); 
+    if(document.body.classList.contains("light")) ball.style.transform="translateX(24px)"; 
+    else ball.style.transform="translateX(0px)"; 
+    localStorage.setItem("deshTheme",document.body.classList.contains("light")?"light":"dark"); 
+  }); 
+  if(localStorage.getItem("deshTheme")==="light"){ 
+    document.body.classList.add("light"); 
+    ball.style.transform="translateX(24px)"; 
+  }
+
+  loadReviews(); 
+  initStars();
+</script>
+ <footer
+      class="mt-5 py-5"
+      style="
+        background: var(--bg-surface-elevated);
+        border-top: 1px solid var(--border-color);
+      "
+    >
+      <div class="container text-center">
+        
+          : <strong>© 2025 TSSUNRIX | Secure </strong>
+          
+        
+      </div>
+    </footer>
+</body>
+</html>
